@@ -28,27 +28,56 @@ Le projet prévoit les fonctionnalités suivantes :
 ## Prérequis
 
 
-- Java Development Kit (JDK) :(version la plus récente prefèrée)
+
+## Prérequis
+
+- Java Development Kit (JDK) 21 ou supérieur compatible.
 - Un terminal ou une invite de commandes.
 - Git pour récupérer le dépôt et contribuer au projet.
+- Une connexion Internet lors du premier build pour télécharger Maven et les dépendances nécessaires.
+
+Aucune installation manuelle de Maven n'est nécessaire grâce au Maven Wrapper fourni avec le projet.
+
+
 
 ## Compilation et exécution
 
-Les commandes exactes dépendent de l’organisation des fichiers Java et du nom du package principal.
+Le projet utilise Maven pour automatiser la compilation et la construction de l'application.
 
-Si le projet utilise la structure `src/main/java/taskflow/` et une classe principale `Main` dans le package `taskflow`, les commandes sont :
+### Compiler et construire le projet
 
-**1. Compiler le projet**
+Sous Windows (PowerShell) :
 
-```bash
-javac -d out src/main/java/taskflow/*.java
+```powershell
+.\mvnw.cmd clean package
 ```
 
-**2. Exécuter l’application**
+Sous Linux, macOS ou Git Bash :
 
 ```bash
-java -cp out taskflow.Main
+./mvnw clean package
 ```
+
+Le fichier JAR généré se trouve dans :
+
+`target/taskflow-1.1.0-SNAPSHOT.jar`
+
+### Exécuter l'application
+
+Depuis la racine du projet :
+
+```bash
+java -cp target/classes taskflow.Main
+```
+
+### Vérifier les scénarios de non-régression
+
+Depuis Git Bash, Linux ou macOS :
+
+```bash
+bash verification/rejouer.sh
+```
+
 
 
 ## Exemple d’utilisation
