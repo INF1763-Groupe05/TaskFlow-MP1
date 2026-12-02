@@ -6,9 +6,14 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 // Gère les tâches et garantit des identifiants positifs et uniques (Issue #11).
 public class GestionnaireTaches {
+    // Logger pour enregistrer les événements de gestion des tâches.
+    private static final Logger LOG =
+        LoggerFactory.getLogger(GestionnaireTaches.class);
     private List<ModeleTache> taches = new ArrayList<>();
     private int prochainId = 1;
 
