@@ -151,8 +151,10 @@ public class GestionnaireTaches {
             }
         }
 
+        LOG.warn("Tâche introuvable lors du changement de statut, ID={}", id);
         return false;
     }
+
 
     /**
      * Modifie la priorité d'une tâche.
@@ -180,6 +182,7 @@ public class GestionnaireTaches {
             }
         }
 
+        LOG.warn("Tâche introuvable lors de la modification de priorité, ID={}", id);
         return false;
     }
 
@@ -203,6 +206,7 @@ public class GestionnaireTaches {
             }
         }
 
+        LOG.warn("Tâche introuvable lors de la modification d'échéance, ID={}", id);
         return false;
     }
 
