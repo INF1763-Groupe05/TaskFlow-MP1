@@ -57,7 +57,7 @@ public class ExportExcel {
                 entete.createCell(3).setCellValue("Échéance");
                 entete.createCell(4).setCellValue("Statut");
 
-                // Ajouter les tâches.
+                // Si la liste est vide, le fichier contient seulement les en-têtes.
                 int numeroLigne = 1;
 
                 for (ModeleTache tache : taches) {
@@ -92,7 +92,12 @@ public class ExportExcel {
                 }
             }
 
-            LOG.info("Export Excel réussi : {}", nom);
+            String cheminComplet = Paths.get(nom).toAbsolutePath().toString();
+
+            LOG.info("Export Excel réussi : {}", cheminComplet);
+            
+            System.out.println("Fichier Excel créé ici : " + cheminComplet);
+            
             return true;
 
         } catch (IOException | RuntimeException e) {

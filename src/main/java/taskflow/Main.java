@@ -189,24 +189,29 @@ public class Main {
     private static void exporterExcel(
             GestionnaireTaches gestionnaire) {
     
+        System.out.print(
+                "Nom du fichier Excel (par défaut : taches.xlsx) : "
+        );
+    
+        String nomFichier = scanner.nextLine().trim();
+    
         ExportExcel exportExcel = new ExportExcel();
     
         boolean reussi = exportExcel.exporter(
                 gestionnaire.getTaches(),
-                "taches.xlsx"
+                nomFichier
         );
     
         if (reussi) {
             System.out.println(
-                    "Export Excel effectué avec succès : taches.xlsx"
+                    "Export Excel effectué avec succès."
             );
         } else {
             System.out.println(
-                    "Échec de l'export Excel."
+                    "Échec de l'export Excel. Consultez le message d'erreur."
             );
         }
     }
-
     private static int lireId(String message) {
         int id;
 
