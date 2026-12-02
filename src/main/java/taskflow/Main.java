@@ -7,8 +7,13 @@ import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Main {
+
+    private static final Logger LOG =
+        LoggerFactory.getLogger(Main.class);
 
     private static final Scanner scanner = new Scanner(System.in);
 
@@ -24,11 +29,15 @@ public class Main {
         try {
             sauvegarde.charger(gestionnaire);
 
+            LOG.info("Chargement des tâches terminé");
+
             System.out.println("Chargement des tâches terminé.");
             System.out.println("Nombre de tâches chargées : "
                     + gestionnaire.getTaches().size());
 
         } catch (IOException e) {
+            LOG.error("Impossible de charger les données", e);
+            
             System.err.println(
                     "ERREUR : impossible de charger les données."
             );
@@ -171,6 +180,7 @@ public class Main {
             sauvegarde.sauvegarder(gestionnaire);
             System.out.println("Sauvegarde effectuée avec succès.");
         } catch (IOException e) {
+            LOG.error("Échec de la sauvegarde des données", e);
             System.out.println("Échec de la sauvegarde : "
                     + e.getMessage());
         }
