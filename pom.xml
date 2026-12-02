@@ -20,6 +20,17 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     </properties>
 
+         <dependencies>
+         
+             <dependency>
+                 <groupId>org.apache.poi</groupId>
+                 <artifactId>poi-ooxml</artifactId>
+                 <version>5.5.1</version>
+             </dependency>
+                  
+         </dependencies>
+         
+
     <build>
         <plugins>
             <plugin>
