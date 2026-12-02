@@ -7,8 +7,13 @@ import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Main {
+
+    private static final Logger LOG =
+        LoggerFactory.getLogger(Main.class);
 
     private static final Scanner scanner = new Scanner(System.in);
 
