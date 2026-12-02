@@ -20,7 +20,7 @@ public class Main {
         SauvegardeTaches sauvegarde =
                 new SauvegardeTaches(cheminFichier);
 
-        // Charger les tâches avant d'afficher le menu.
+        // Charger les tâches avant d' le menu.
         try {
             sauvegarde.charger(gestionnaire);
 
@@ -65,6 +65,9 @@ public class Main {
                     case 6:
                         sauvegarderDonnees(sauvegarde, gestionnaire);
                         break;
+                    case 7:
+                        exporterExcel(gestionnaire);
+                        break;
                     case 0:
                         System.out.println(
                                 "Au revoir ! Pensez à sauvegarder "
@@ -93,6 +96,7 @@ public class Main {
         System.out.println("4. Modifier la priorité d'une tâche");
         System.out.println("5. Gérer l'échéance d'une tâche");
         System.out.println("6. Sauvegarder les données");
+        System.out.println("7. Exporter les tâches vers Excel");
         System.out.println("0. Quitter");
     }
 
@@ -169,6 +173,28 @@ public class Main {
         } catch (IOException e) {
             System.out.println("Échec de la sauvegarde : "
                     + e.getMessage());
+        }
+    }
+
+    private static void exporterExcel(
+        GestionnaireTaches gestionnaire) {
+
+        ExportExcel exportExcel = new ExportExcel();
+    
+        try {
+            exportExcel.exporter(
+                    gestionnaire.getTaches(),
+                    "taches.xlsx"
+            );
+    
+            System.out.println(
+                    "Export Excel effectué avec succès : taches.xlsx"
+            );
+    
+        } catch (IOException e) {
+            System.out.println(
+                    "Échec de l'export Excel : " + e.getMessage()
+            );
         }
     }
 
