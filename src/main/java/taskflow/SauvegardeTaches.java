@@ -47,9 +47,16 @@ public class SauvegardeTaches {
         }
         Path destination = chemin.toAbsolutePath();
         Path dossier = destination.getParent();
-        Files.createDirectories(dossier);
-        Path temporaire = Files.createTempFile(dossier, "taskflow-", ".tmp");
-        try {
+        Path temporaire;
+          try {
+              Files.createDirectories(dossier);
+              temporaire = Files.createTempFile(dossier, "taskflow-", ".tmp");
+          } catch (IOException e) {
+              LOG.error("Impossible de préparer le fichier de sauvegarde", e);
+              throw e;
+          }
+          
+          try {
             try (BufferedWriter writer = Files.newBufferedWriter(
                     temporaire, StandardCharsets.UTF_8, StandardOpenOption.TRUNCATE_EXISTING)) {
                 writer.write(ENTETE);
