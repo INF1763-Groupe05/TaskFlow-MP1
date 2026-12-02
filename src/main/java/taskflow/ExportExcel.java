@@ -57,7 +57,7 @@ public class ExportExcel {
                 entete.createCell(3).setCellValue("Échéance");
                 entete.createCell(4).setCellValue("Statut");
 
-                // Ajouter les tâches.
+                // Si la liste est vide, le fichier contient seulement les en-têtes.
                 int numeroLigne = 1;
 
                 for (ModeleTache tache : taches) {
