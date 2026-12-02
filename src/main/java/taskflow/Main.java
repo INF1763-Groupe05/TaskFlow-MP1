@@ -1,7 +1,6 @@
 
 package taskflow;
 
-import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
@@ -177,23 +176,22 @@ public class Main {
     }
 
     private static void exporterExcel(
-        GestionnaireTaches gestionnaire) {
-
+            GestionnaireTaches gestionnaire) {
+    
         ExportExcel exportExcel = new ExportExcel();
     
-        try {
-            exportExcel.exporter(
-                    gestionnaire.getTaches(),
-                    "taches.xlsx"
-            );
+        boolean reussi = exportExcel.exporter(
+                gestionnaire.getTaches(),
+                "taches.xlsx"
+        );
     
+        if (reussi) {
             System.out.println(
                     "Export Excel effectué avec succès : taches.xlsx"
             );
-    
-        } catch (IOException e) {
+        } else {
             System.out.println(
-                    "Échec de l'export Excel : " + e.getMessage()
+                    "Échec de l'export Excel."
             );
         }
     }
