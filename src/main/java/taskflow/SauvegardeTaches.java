@@ -13,6 +13,8 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /*
   * L'intelligence artificielle a été utilisée
@@ -33,6 +35,10 @@ public class SauvegardeTaches {
         }
         this.chemin = chemin;
     }
+
+    /* Logger pour enregistrer les événements et les erreurs de sauvegarde. */
+    private static final Logger LOG =
+        LoggerFactory.getLogger(SauvegardeTaches.class);
 
     /* Écriture explicite : n'annonce le succès que si l'appel retourne normalement. */
     public void sauvegarder(GestionnaireTaches gestionnaire) throws IOException {
@@ -66,12 +72,22 @@ public class SauvegardeTaches {
             try {
                 Files.move(temporaire, destination,
                         StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+
             } catch (AtomicMoveNotSupportedException ex) {
-                Files.move(temporaire, destination, StandardCopyOption.REPLACE_EXISTING);
+            Files.move(temporaire, destination,
+                    StandardCopyOption.REPLACE_EXISTING);
             }
-        } finally {
+
+            LOG.info("Sauvegarde des tâches terminée");
+
+      } catch (IOException e) {
+            LOG.error("Échec de la sauvegarde des tâches", e);
+            throw e;
+
+      } finally {
             Files.deleteIfExists(temporaire);
-        }
+      }
+
     }
 
     /*
