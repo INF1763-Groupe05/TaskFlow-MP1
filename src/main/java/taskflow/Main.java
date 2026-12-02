@@ -176,6 +176,7 @@ public class Main {
             sauvegarde.sauvegarder(gestionnaire);
             System.out.println("Sauvegarde effectuée avec succès.");
         } catch (IOException e) {
+            LOG.error("Échec de la sauvegarde des données", e);
             System.out.println("Échec de la sauvegarde : "
                     + e.getMessage());
         }
