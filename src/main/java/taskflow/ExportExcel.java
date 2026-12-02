@@ -92,7 +92,12 @@ public class ExportExcel {
                 }
             }
 
-            LOG.info("Export Excel réussi : {}", nom);
+            String cheminComplet = Paths.get(nom).toAbsolutePath().toString();
+
+            LOG.info("Export Excel réussi : {}", cheminComplet);
+            
+            System.out.println("Fichier Excel créé ici : " + cheminComplet);
+            
             return true;
 
         } catch (IOException | RuntimeException e) {
