@@ -29,11 +29,15 @@ public class Main {
         try {
             sauvegarde.charger(gestionnaire);
 
+            LOG.info("Chargement des tâches terminé");
+
             System.out.println("Chargement des tâches terminé.");
             System.out.println("Nombre de tâches chargées : "
                     + gestionnaire.getTaches().size());
 
         } catch (IOException e) {
+            LOG.error("Impossible de charger les données", e);
+            
             System.err.println(
                     "ERREUR : impossible de charger les données."
             );
