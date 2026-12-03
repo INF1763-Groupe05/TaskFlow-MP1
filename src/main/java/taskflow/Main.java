@@ -7,8 +7,13 @@ import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Main {
+
+    private static final Logger LOG =
+        LoggerFactory.getLogger(Main.class);
 
     private static final Scanner scanner = new Scanner(System.in);
 
@@ -20,15 +25,19 @@ public class Main {
         SauvegardeTaches sauvegarde =
                 new SauvegardeTaches(cheminFichier);
 
-        // Charger les tâches avant d'afficher le menu.
+        // Charger les tâches avant d' le menu.
         try {
             sauvegarde.charger(gestionnaire);
+
+            LOG.info("Chargement des tâches terminé");
 
             System.out.println("Chargement des tâches terminé.");
             System.out.println("Nombre de tâches chargées : "
                     + gestionnaire.getTaches().size());
 
         } catch (IOException e) {
+            LOG.error("Impossible de charger les données", e);
+            
             System.err.println(
                     "ERREUR : impossible de charger les données."
             );
@@ -65,6 +74,9 @@ public class Main {
                     case 6:
                         sauvegarderDonnees(sauvegarde, gestionnaire);
                         break;
+                    case 7:
+                        exporterExcel(gestionnaire);
+                        break;
                     case 0:
                         System.out.println(
                                 "Au revoir ! Pensez à sauvegarder "
@@ -93,6 +105,7 @@ public class Main {
         System.out.println("4. Modifier la priorité d'une tâche");
         System.out.println("5. Gérer l'échéance d'une tâche");
         System.out.println("6. Sauvegarder les données");
+        System.out.println("7. Exporter les tâches vers Excel");
         System.out.println("0. Quitter");
     }
 
@@ -167,11 +180,38 @@ public class Main {
             sauvegarde.sauvegarder(gestionnaire);
             System.out.println("Sauvegarde effectuée avec succès.");
         } catch (IOException e) {
+            LOG.error("Échec de la sauvegarde des données", e);
             System.out.println("Échec de la sauvegarde : "
                     + e.getMessage());
         }
     }
 
+    private static void exporterExcel(
+            GestionnaireTaches gestionnaire) {
+    
+        System.out.print(
+                "Nom du fichier Excel (par défaut : taches.xlsx) : "
+        );
+    
+        String nomFichier = scanner.nextLine().trim();
+    
+        ExportExcel exportExcel = new ExportExcel();
+    
+        boolean reussi = exportExcel.exporter(
+                gestionnaire.getTaches(),
+                nomFichier
+        );
+    
+        if (reussi) {
+            System.out.println(
+                    "Export Excel effectué avec succès."
+            );
+        } else {
+            System.out.println(
+                    "Échec de l'export Excel. Consultez le message d'erreur."
+            );
+        }
+    }
     private static int lireId(String message) {
         int id;
 

@@ -119,6 +119,16 @@ Le fichier est chargé automatiquement au démarrage de l'application. Si le fic
 
 La sauvegarde est effectuée lorsque l'utilisateur sélectionne l'option 6 du menu.
 
+## Export Excel
+
+TaskFlow permet d'exporter la liste des tâches dans un fichier Excel au format `.xlsx`.
+
+- **Nom du fichier par défaut :** `taches.xlsx`.
+- **Nom personnalisé :** l'utilisateur peut saisir un autre nom. L'extension `.xlsx` est ajoutée automatiquement si elle est absente.
+- **Liste de tâches vide :** l'export crée un fichier Excel contenant les en-têtes, sans tâche.
+- **Export réussi :** un message de confirmation est affiché et l'événement est enregistré dans les logs.
+- **Échec de l'export :** un message d'erreur est affiché et l'erreur est enregistrée dans les logs.
+
 ### Emplacement du fichier de données
 
 Le chemin `data/taches.txt` est relatif au répertoire de travail depuis lequel l'application est lancée.
