@@ -6,9 +6,14 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 // Gère les tâches et garantit des identifiants positifs et uniques (Issue #11).
 public class GestionnaireTaches {
+    // Logger pour enregistrer les événements de gestion des tâches.
+    private static final Logger LOG =
+        LoggerFactory.getLogger(GestionnaireTaches.class);
     private List<ModeleTache> taches = new ArrayList<>();
     private int prochainId = 1;
 
@@ -127,6 +132,7 @@ public class GestionnaireTaches {
             default: throw new IllegalStateException("Statut inconnu.");
         }
     }
+    
     private void verifierIdentifiant(int id) {
         if (id <= 0) {
             throw new IllegalArgumentException(
@@ -134,37 +140,39 @@ public class GestionnaireTaches {
             );
         }
     }
+
     /**
      * Marque une tâche comme terminée.
      * Retourne false si la tâche n'existe pas.
      */
     public boolean marquerTacheTerminee(int id) {
-    verifierIdentifiant(id);
+        verifierIdentifiant(id);
 
-    for (ModeleTache tache : taches) {
-        if (tache.getId() == id) {
-            tache.setStatut(ModeleTache.Statut.TERMINEE);
-            return true;
+        for (ModeleTache tache : taches) {
+            if (tache.getId() == id) {
+                tache.setStatut(ModeleTache.Statut.TERMINEE);
+                return true;
+            }
         }
-    }
 
-    return false;
-}
+        LOG.warn("Tâche introuvable lors du changement de statut, ID={}", id);
+        return false;
+    }
 
     /**
      * Modifie la priorité d'une tâche.
      * Retourne false si la tâche n'existe pas.
      */
-        public boolean modifierPrioriteTache(
+    public boolean modifierPrioriteTache(
             int id, ModeleTache.Priorite priorite) {
 
-            verifierIdentifiant(id);
+        verifierIdentifiant(id);
 
-            if (priorite == null) {
-                throw new IllegalArgumentException(
-                    "La priorité est obligatoire."
-                );
-            }
+        if (priorite == null) {
+            throw new IllegalArgumentException(
+                "La priorité est obligatoire."
+            );
+        }
 
         for (ModeleTache tache : taches) {
             if (tache.getId() == id) {
@@ -173,6 +181,7 @@ public class GestionnaireTaches {
             }
         }
 
+        LOG.warn("Tâche introuvable lors de la modification de priorité, ID={}", id);
         return false;
     }
 
@@ -181,20 +190,18 @@ public class GestionnaireTaches {
      * Une échéance null supprime la date.
      */
     public boolean modifierEcheanceTache(
-        int id, LocalDate echeance) {
+            int id, LocalDate echeance) {
 
-    verifierIdentifiant(id);
+        verifierIdentifiant(id);
 
-    for (ModeleTache tache : taches) {
-        if (tache.getId() == id) {
-            tache.setEcheance(echeance);
-            return true;
+        for (ModeleTache tache : taches) {
+            if (tache.getId() == id) {
+                tache.setEcheance(echeance);
+                return true;
+            }
         }
+
+        LOG.warn("Tâche introuvable lors de la modification d'échéance, ID={}", id);
+        return false;
     }
-
-    return false;
 }
-
-}
-
-

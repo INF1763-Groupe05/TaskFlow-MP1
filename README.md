@@ -25,30 +25,59 @@ Le projet prévoit les fonctionnalités suivantes :
 
 
 
+
+
+
+
 ## Prérequis
 
-
-- Java Development Kit (JDK) :(version la plus récente prefèrée)
+- Java Development Kit (JDK) 21 ou supérieur compatible.
 - Un terminal ou une invite de commandes.
 - Git pour récupérer le dépôt et contribuer au projet.
+- Une connexion Internet lors du premier build pour télécharger Maven et les dépendances nécessaires.
+
+Aucune installation manuelle de Maven n'est nécessaire grâce au Maven Wrapper fourni avec le projet.
+
+
 
 ## Compilation et exécution
 
-Les commandes exactes dépendent de l’organisation des fichiers Java et du nom du package principal.
+Le projet utilise Maven pour automatiser la compilation et la construction de l'application.
 
-Si le projet utilise la structure `src/main/java/taskflow/` et une classe principale `Main` dans le package `taskflow`, les commandes sont :
+### Compiler et construire le projet
 
-**1. Compiler le projet**
+Sous Windows (PowerShell) :
 
-```bash
-javac -d out src/main/java/taskflow/*.java
+```powershell
+.\mvnw.cmd clean package
 ```
 
-**2. Exécuter l’application**
+Sous Linux, macOS ou Git Bash :
 
 ```bash
-java -cp out taskflow.Main
+./mvnw clean package
 ```
+
+Le fichier JAR généré se trouve dans :
+
+`target/taskflow-1.1.0-SNAPSHOT.jar`
+
+### Exécuter l'application
+
+Depuis la racine du projet :
+
+```bash
+java -cp target/classes taskflow.Main
+```
+
+### Vérifier les scénarios de non-régression
+
+Depuis Git Bash, Linux ou macOS :
+
+```bash
+bash verification/rejouer.sh
+```
+
 
 
 ## Exemple d’utilisation
@@ -84,13 +113,61 @@ Nombre total de tâches : 3
 
 ## Sauvegarde et chargement des données
 
-L’application prévoit de sauvegarder les tâches dans un fichier afin de conserver les données entre deux exécutions.
+TaskFlow sauvegarde les tâches dans le fichier `data/taches.txt`, au format texte UTF-8.
+
+Le fichier est chargé automatiquement au démarrage de l'application. Si le fichier n'existe pas, l'application démarre avec une liste de tâches vide.
+
+La sauvegarde est effectuée lorsque l'utilisateur sélectionne l'option 6 du menu.
+
+## Export Excel
+
+TaskFlow permet d'exporter la liste des tâches dans un fichier Excel au format `.xlsx`.
+
+- **Nom du fichier par défaut :** `taches.xlsx`.
+- **Nom personnalisé :** l'utilisateur peut saisir un autre nom. L'extension `.xlsx` est ajoutée automatiquement si elle est absente.
+- **Liste de tâches vide :** l'export crée un fichier Excel contenant les en-têtes, sans tâche.
+- **Export réussi :** un message de confirmation est affiché et l'événement est enregistré dans les logs.
+- **Échec de l'export :** un message d'erreur est affiché et l'erreur est enregistrée dans les logs.
+
+### Emplacement du fichier de données
+
+Le chemin `data/taches.txt` est relatif au répertoire de travail depuis lequel l'application est lancée.
+
+Lorsque TaskFlow est exécuté depuis la racine du projet, les données sont enregistrées dans le dossier `data/` situé à cette racine.
+
+Si l'application est lancée depuis un autre répertoire, elle recherche et enregistre le fichier de données relativement à ce répertoire.
+
+La migration vers Maven ne modifie ni le format du fichier de sauvegarde ni son chemin relatif.
+
+### Compatibilité avec la version 1.0.0
+
+Un fichier de sauvegarde généré avec la version `v1.0.0` est conservé dans :
+
+`verification/donnees/taches-v1.0.0.txt`
+
+La compatibilité de ce fichier avec la version `1.1.0-SNAPSHOT` a été vérifiée par un rechargement suivi d'une nouvelle sauvegarde dans un répertoire temporaire isolé.
+
+Les trois tâches ont été récupérées sans perte de données. Les empreintes SHA-256 des fichiers avant et après la sauvegarde sont identiques.
+
+Les détails de cette vérification sont disponibles dans [docs/verification.md](docs/verification.md).
 
 
 
 ## Tests
 
-Des tests unitaires sont prévus pour vérifier le bon fonctionnement des fonctionnalités, notamment la gestion des tâches, la validation des données et la persistance des informations.
+Les classes de test héritées du mini-projet 1 sont conservées dans `src/test/java/taskflow/`.
+
+Elles sont compilées lors de la construction Maven, mais leurs méthodes de test manuelles ne sont pas encore exécutées automatiquement par Maven Surefire.
+
+La non-régression fonctionnelle est vérifiée à l'aide des scénarios rejouables situés dans `verification/scenarios/` et des sorties de référence situées dans `verification/references/`.
+
+Pour exécuter ces vérifications depuis Git Bash, Linux ou macOS :
+
+```bash
+bash verification/rejouer.sh
+```
+
+Les résultats des vérifications sont documentés dans [docs/verification.md](docs/verification.md).
 
 
 ## Technologies utilisées
