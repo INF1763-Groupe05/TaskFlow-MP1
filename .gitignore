@@ -1,5 +1,15 @@
-﻿# Fichiers Java compilés
+﻿
+# Fichiers Java compilés
 *.class
 
 # Fichier de sauvegarde local
 data/taches.txt
+
+# Fichiers générés par Maven
+target/
+
+# Fichiers de journalisation
+logs/
+
+# Ancien dossier de compilation
+out/
