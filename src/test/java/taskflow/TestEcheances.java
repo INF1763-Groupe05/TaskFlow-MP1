@@ -161,7 +161,7 @@ public class TestEcheances {
 
             try {
                 System.setOut(new PrintStream(capture, true, "UTF-8"));
-                g.afficherTaches();
+                AffichageTaches.afficherTaches(g.getTaches());
             } finally {
                 System.setOut(sortieOriginale);
             }

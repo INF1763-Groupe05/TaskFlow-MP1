@@ -60,7 +60,7 @@ public class Main {
                         ajouterTache(gestionnaire);
                         break;
                     case 2:
-                        gestionnaire.afficherTaches();
+                        AffichageTaches.afficherTaches(gestionnaire.getTaches());
                         break;
                     case 3:
                         marquerTerminee(gestionnaire);
