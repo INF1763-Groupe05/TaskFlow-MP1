@@ -42,60 +42,89 @@ public class SauvegardeTaches {
 
     /* Écriture explicite : n'annonce le succès que si l'appel retourne normalement. */
     public void sauvegarder(GestionnaireTaches gestionnaire) throws IOException {
-        if (gestionnaire == null) {
-            throw new IllegalArgumentException("Le gestionnaire est obligatoire.");
-        }
-        Path destination = chemin.toAbsolutePath();
-        Path dossier = destination.getParent();
-        Path temporaire;
-          try {
-              Files.createDirectories(dossier);
-              temporaire = Files.createTempFile(dossier, "taskflow-", ".tmp");
-          } catch (IOException e) {
-              LOG.error("Impossible de préparer le fichier de sauvegarde", e);
-              throw e;
-          }
-          
-          try {
-            try (BufferedWriter writer = Files.newBufferedWriter(
-                    temporaire, StandardCharsets.UTF_8, StandardOpenOption.TRUNCATE_EXISTING)) {
-                writer.write(ENTETE);
-                writer.newLine();
-                for (ModeleTache tache : gestionnaire.getTaches()) {
-                    if (tache == null || tache.getId() <= 0 || tache.getTitre() == null
-                            || tache.getTitre().trim().isEmpty() || tache.getPriorite() == null
-                            || tache.getStatut() == null) {
-                        throw new IOException("Impossible de sauvegarder une tâche invalide.");
-                    }
-                    String titreEncode = Base64.getEncoder().encodeToString(
-                            tache.getTitre().getBytes(StandardCharsets.UTF_8));
-                    String date = tache.getEcheance() == null ? "-" : tache.getEcheance().toString();
-                    writer.write(tache.getId() + "\t" + titreEncode + "\t"
-                            + tache.getPriorite().name() + "\t" + date + "\t"
-                            + tache.getStatut().name());
-                    writer.newLine();
-                }
-            }
-            try {
-                Files.move(temporaire, destination,
-                        StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-
-            } catch (AtomicMoveNotSupportedException ex) {
-            Files.move(temporaire, destination,
-                    StandardCopyOption.REPLACE_EXISTING);
-            }
-
-            LOG.info("Sauvegarde des tâches terminée");
-
-      } catch (IOException e) {
-            LOG.error("Échec de la sauvegarde des tâches", e);
-            throw e;
-
-      } finally {
-            Files.deleteIfExists(temporaire);
-      }
-
+    if (gestionnaire == null) {
+        throw new IllegalArgumentException("Le gestionnaire est obligatoire.");
     }
+
+    Path destination = chemin.toAbsolutePath();
+    Path temporaire = preparerFichierTemporaire(destination.getParent());
+
+    try {
+        ecrireTaches(temporaire, gestionnaire);
+        deplacerFichier(temporaire, destination);
+
+        LOG.info("Sauvegarde des tâches terminée");
+
+    } catch (IOException e) {
+        LOG.error("Échec de la sauvegarde des tâches", e);
+        throw e;
+
+    } finally {
+        Files.deleteIfExists(temporaire);
+    }
+}   private Path preparerFichierTemporaire(Path dossier) throws IOException {
+    try {
+        Files.createDirectories(dossier);
+        return Files.createTempFile(dossier, "taskflow-", ".tmp");
+    } catch (IOException e) {
+        LOG.error("Impossible de préparer le fichier de sauvegarde", e);
+        throw e;
+    }
+}
+
+private void ecrireTaches(
+        Path temporaire,
+        GestionnaireTaches gestionnaire) throws IOException {
+
+    try (BufferedWriter writer = Files.newBufferedWriter(
+            temporaire, StandardCharsets.UTF_8,
+            StandardOpenOption.TRUNCATE_EXISTING)) {
+
+        writer.write(ENTETE);
+        writer.newLine();
+
+        for (ModeleTache tache : gestionnaire.getTaches()) {
+            writer.write(serialiserTache(tache));
+            writer.newLine();
+        }
+    }
+}
+
+private String serialiserTache(ModeleTache tache) throws IOException {
+
+    if (tache == null || tache.getId() <= 0
+            || tache.getTitre() == null
+            || tache.getTitre().trim().isEmpty()
+            || tache.getPriorite() == null
+            || tache.getStatut() == null) {
+
+        throw new IOException("Impossible de sauvegarder une tâche invalide.");
+    }
+
+    String titreEncode = Base64.getEncoder().encodeToString(
+            tache.getTitre().getBytes(StandardCharsets.UTF_8));
+
+    String date = tache.getEcheance() == null
+            ? "-" : tache.getEcheance().toString();
+
+    return tache.getId() + "\t" + titreEncode + "\t"
+            + tache.getPriorite().name() + "\t" + date + "\t"
+            + tache.getStatut().name();
+}
+
+private void deplacerFichier(
+        Path temporaire, Path destination) throws IOException {
+
+    try {
+        Files.move(temporaire, destination,
+                StandardCopyOption.ATOMIC_MOVE,
+                StandardCopyOption.REPLACE_EXISTING);
+
+    } catch (AtomicMoveNotSupportedException ex) {
+        Files.move(temporaire, destination,
+                StandardCopyOption.REPLACE_EXISTING);
+    }
+}
 
     /*
      * chargement automatique à invoquer au démarrage.
