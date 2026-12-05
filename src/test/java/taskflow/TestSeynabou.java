@@ -9,7 +9,7 @@ public class TestSeynabou {
 
         ModeleTache tache1 = new ModeleTache(
                 1,
-                "",
+                "Préparer le rapport",
                 ModeleTache.Priorite.ELEVEE
         );
 
@@ -22,6 +22,6 @@ public class TestSeynabou {
         gestionnaire.ajouterTache(tache1);
         gestionnaire.ajouterTache(tache2);
 
-        gestionnaire.afficherTaches();
+        AffichageTaches.afficherTaches(gestionnaire.getTaches());
     }
 }
