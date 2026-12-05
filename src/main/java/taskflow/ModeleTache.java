@@ -41,11 +41,7 @@ public class ModeleTache {
             String titre,
             Priorite priorite) {
 
-        this.id = id;
-        this.titre = titre;
-        this.priorite = priorite;
-        this.echeance = null;
-        this.statut = Statut.A_FAIRE;
+        this(id, titre, priorite, null, Statut.A_FAIRE);
     }
 
     public int getId() {
