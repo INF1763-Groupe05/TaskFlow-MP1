@@ -6,9 +6,14 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 // Gère les tâches et garantit des identifiants positifs et uniques (Issue #11).
 public class GestionnaireTaches {
+    // Logger pour enregistrer les événements de gestion des tâches.
+    private static final Logger LOG =
+        LoggerFactory.getLogger(GestionnaireTaches.class);
     private List<ModeleTache> taches = new ArrayList<>();
     private int prochainId = 1;
 
@@ -48,7 +53,7 @@ public class GestionnaireTaches {
         }
         taches.add(tache);
         if (prochainId != 0 && tache.getId() >= prochainId) {
-            prochainId = suivant(tache.getId());
+            prochainId = calculerIdentifiantSuivant(tache.getId());
         }
     }
 
@@ -72,10 +77,10 @@ public class GestionnaireTaches {
         }
         taches.clear();
         taches.addAll(nouvellesTaches);
-        prochainId = suivant(max);
+        prochainId = calculerIdentifiantSuivant(max);
     }
 
-    private static int suivant(int id) {
+    private static int calculerIdentifiantSuivant(int id) {
         return id == Integer.MAX_VALUE ? 0 : id + 1;
     }
 
@@ -146,8 +151,10 @@ public class GestionnaireTaches {
             }
         }
 
+        LOG.warn("Tâche introuvable lors du changement de statut, ID={}", id);
         return false;
     }
+
 
     /**
      * Modifie la priorité d'une tâche.
@@ -175,6 +182,7 @@ public class GestionnaireTaches {
             }
         }
 
+        LOG.warn("Tâche introuvable lors de la modification de priorité, ID={}", id);
         return false;
     }
 
@@ -198,6 +206,7 @@ public class GestionnaireTaches {
             }
         }
 
+        LOG.warn("Tâche introuvable lors de la modification d'échéance, ID={}", id);
         return false;
     }
 
