@@ -6,7 +6,7 @@ Lors de notre première réunion, nous avons réparti les tâches entre les cinq
 
 | Membre | Responsabilités |
 |---|---|
-| Saynabou | Créer le modèle de tâche, ajouter une tâche et afficher la liste des tâches. |
+| Saynabou | Mise en place du filet de sécurité, préparation des huit scénarios de non-régression, |
 | Madiha | Marquer une tâche comme terminée, modifier la priorité et valider les données d'une tâche. |
 | Yassin | Gérer les identifiants, définir le format de sauvegarde et enregistrer les tâches. |
 | Mohamed | Charger les tâches au démarrage, gérer les fichiers invalides ou illisibles et créer le menu principal. |
@@ -24,7 +24,7 @@ Les modifications sont réalisées dans des branches distinctes afin de facilite
 
 | Membre | Contributions | Issues et Pull Requests |
 |---|---|---|
-| Saynabou | Contributions à confirmer. | #55, #56 | #47, #48 | #39, #40 
+| Saynabou | Contributions à confirmer. | A1 #35, A2 #36, PR #49, PR #50 |
 | Madiha | Réalisation des huit refactorings, mise à jour de la documentation et préparation des vérifications finales. | Issues #37, #47, #48 ; PR #52, #53, #54, #62 à #67 |
 | Yassin | Correction des dépendances Maven, configuration du Fat JAR et préparation de la version 1.1.0. | PR #60, #61 | #57, #58, #59 
 | Mohamed (Issa) | Participation à l'intégration des modifications dans la branche principale. | PR #49, #50, #51, #55, #56 |
