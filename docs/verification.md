@@ -16,6 +16,27 @@ Fichier teste : TestFonctionnalites.java
 **Résultat final : 8 tests réussis sur 8.**
 
 
+## MP2 — Volet A3 : Vérification des refactorings
+
+Les huit refactorings ont été réalisés dans des branches distinctes afin de faciliter leur validation.
+
+| Refactoring | Vérification prévue | Pull Request |
+|---|---|---|
+| R1 | Vérifier la génération des identifiants après le renommage de la méthode. | #52 |
+| R2 | Vérifier la validation des identifiants positifs, nuls et négatifs. | #53 |
+| R3 | Vérifier la gestion des identifiants indisponibles. | #62 |
+| R4 | Vérifier que l'affichage des tâches reste identique. | #63 |
+| R5 | Vérifier le chargement initial et le fonctionnement du menu principal. | #64 |
+| R6 | Vérifier la sauvegarde et le rechargement des tâches. | #65 |
+| R7 | Vérifier l'initialisation des attributs des tâches. | #66 |
+| R8 | Vérifier la sauvegarde et le chargement des tâches sans échéance. | #67 |
+
+La validation globale des refactorings sera confirmée après leur intégration dans la branche principale et l'exécution des scénarios de non-régression.
+
+Les modifications sont détaillées dans [Refactoring.md](Refactoring.md).
+
+Issue associée : [A3 #37](https://github.com/INF1763-Groupe05/TaskFlow-MP1/issues/37).
+
 ---
 
 ## MP2 — Volet A : Filet de sécurité
@@ -82,6 +103,11 @@ Les scénarios devront être rejoués après chaque étape de refactoring. Les f
 
 Vérifier le bon fonctionnement de TaskFlow après l'intégration des refactorings, de Maven, de l'export Excel et de la journalisation.
 
+Information actuelle	Remplacement
+Maven non encore disponible dans le clone	Maven Wrapper disponible dans la branche principale ; build final à vérifier
+Release non encore publiée	Publication et téléchargement de la Release à vérifier
+java -jar target/<nom-du-jar>.jar	java -jar target/taskflow-1.1.0.jar
+
 ### Environnement de vérification
 
 - Système d'exploitation : Windows.
@@ -140,3 +166,11 @@ Le clonage du dépôt a été réalisé avec succès.
 Les autres vérifications seront finalisées après l'intégration des fonctionnalités du mini-projet 2 et la publication de la Release v1.1.0.
 
 La validation finale du projet reste en attente.
+
+### Traçabilité des vérifications
+
+- [A3 – Refactorings du code, Issue #37](https://github.com/INF1763-Groupe05/TaskFlow-MP1/issues/37)
+- [D3 – Vérifications finales, Issue #47](https://github.com/INF1763-Groupe05/TaskFlow-MP1/issues/47)
+- [E1 – Documentation, Issue #48](https://github.com/INF1763-Groupe05/TaskFlow-MP1/issues/48)
+- [Documentation de la construction Maven](build.md)
+- [Releases du projet](https://github.com/INF1763-Groupe05/TaskFlow-MP1/releases)

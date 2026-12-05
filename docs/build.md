@@ -1,46 +1,44 @@
-# Construction et dépendances — TaskFlow
+# Construction du projet TaskFlow
 
 ## 1. Introduction
 
 Dans le cadre du mini-projet 2, Maven est utilisé pour automatiser la construction du projet, gérer les dépendances et produire un JAR exécutable.
 
+La version actuelle du projet est la version 1.1.0.
+
 ## 2. Structure du projet Maven
 
-Cette section présentera l'organisation des fichiers et des répertoires après la migration vers Maven.
+| Fichier ou répertoire | Rôle |
+|---|---|
+| `src/main/java/` | Code source de l'application |
+| `src/test/java/` | Classes de test |
+| `pom.xml` | Configuration Maven |
+| `.mvn/` | Configuration du Maven Wrapper |
+| `mvnw` | Script Maven pour Linux et macOS |
+| `mvnw.cmd` | Script Maven pour Windows |
+| `target/` | Fichiers générés lors de la construction |
+| `docs/` | Documentation du projet |
+| `verification/` | Scénarios et références de non-régression |
 
 ## 3. Configuration du fichier pom.xml
 
-Cette section décrira les différentes parties du fichier pom.xml et leur rôle dans la construction du projet.
+Le fichier `pom.xml` définit les caractéristiques du projet :
 
-## 4. Gestion des dépendances
+| Propriété | Valeur |
+|---|---|
+| GroupId | ca.inf1763.equipe05 |
+| ArtifactId | taskflow |
+| Version | 1.1.0 |
+| Packaging | jar |
+| Version Java | 21 |
+| Encodage | UTF-8 |
+| Classe principale | taskflow.Main |
 
-Les dépendances utilisées, leurs versions et la justification de leur choix seront documentées après leur intégration.
+Les plugins Maven utilisés sont :
 
-## 5. Arbre des dépendances
-
-La commande suivante permet d'afficher l'arbre des dépendances :
-
-```bash
-./mvnw dependency:tree
-```
-
-Résultat : à compléter.
-
-## 6. Construction du projet
-
-La construction du projet s'effectue avec le Maven Wrapper :
-
-```bash
-./mvnw clean package
-```
-
-## 7. Production du JAR exécutable
-
-Le plugin Maven utilisé, sa configuration et son intégration dans le cycle de vie Maven seront documentés après la configuration finale.
-
-## 8. Problème Log4j
-
-- Description du problème : à compléter.
-- Cause du problème : à compléter.
-- Solution retenue : à compléter.
-- Résultat de la vérification : à compléter.
+| Plugin | Version | Rôle |
+|---|---|---|
+| maven-clean-plugin | 3.4.1 | Nettoyage des fichiers générés |
+| maven-resources-plugin | 3.3.1 | Gestion des ressources |
+| maven-compiler-plugin | 3.14.1 | Compilation du code Java |
+| maven-surefire-plugin | 3.5.4 | Ex
