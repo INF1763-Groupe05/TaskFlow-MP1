@@ -12,6 +12,9 @@ import org.slf4j.LoggerFactory;
 
 // Gère les tâches et garantit des identifiants positifs et uniques (Issue #11).
 public class GestionnaireTaches {
+
+    private static final int IDENTIFIANT_INDISPONIBLE = 0;
+
     // Logger pour enregistrer les événements de gestion des tâches.
     private static final Logger LOG =
         LoggerFactory.getLogger(GestionnaireTaches.class);
@@ -25,7 +28,7 @@ public class GestionnaireTaches {
      * Une priorité omise => NORMALE
      */
     public ModeleTache creerTache(String titre, ModeleTache.Priorite priorite, LocalDate echeance) {
-        if (prochainId == 0) {
+        if (prochainId == IDENTIFIANT_INDISPONIBLE) {
             throw new IllegalStateException("Aucun identifiant disponible : limite atteinte.");
         }
         ModeleTache tache = new ModeleTache(
@@ -53,7 +56,7 @@ public class GestionnaireTaches {
             }
         }
         taches.add(tache);
-        if (prochainId != 0 && tache.getId() >= prochainId) {
+        if (prochainId != IDENTIFIANT_INDISPONIBLE && tache.getId() >= prochainId) {
             prochainId = calculerIdentifiantSuivant(tache.getId());
         }
     }
@@ -82,7 +85,7 @@ public class GestionnaireTaches {
     }
 
     private static int calculerIdentifiantSuivant(int id) {
-        return id == Integer.MAX_VALUE ? 0 : id + 1;
+        return id == Integer.MAX_VALUE ? IDENTIFIANT_INDISPONIBLE : id + 1;
     }
 
     private static void verifierTache(ModeleTache tache) {
@@ -172,4 +175,3 @@ public class GestionnaireTaches {
         return false;
     }
 }
-
