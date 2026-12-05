@@ -328,3 +328,94 @@ La migration vers Maven a été vérifiée avec succès.
 Les anciennes données sont compatibles avec la nouvelle structure du projet, la construction depuis un clone neuf fonctionne et les huit scénarios de non-régression présentent des résultats identiques aux références.
 
 Aucun changement de comportement n'a été détecté dans les vérifications réalisées.
+
+---
+
+## MP2 — Volet A3 : Vérification des refactorings
+
+Les huit refactorings ont été réalisés dans des branches distinctes afin de faciliter leur validation.
+
+| Refactoring | Vérification prévue | Pull Request |
+|---|---|---|
+| R1 | Vérifier la génération des identifiants après le renommage de la méthode. | [#52](https://github.com/INF1763-Groupe05/TaskFlow-MP1/pull/52) |
+| R2 | Vérifier la validation des identifiants positifs, nuls et négatifs. | [#53](https://github.com/INF1763-Groupe05/TaskFlow-MP1/pull/53) |
+| R3 | Vérifier la gestion des identifiants indisponibles. | [#62](https://github.com/INF1763-Groupe05/TaskFlow-MP1/pull/62) |
+| R4 | Vérifier que l'affichage des tâches reste identique. | [#63](https://github.com/INF1763-Groupe05/TaskFlow-MP1/pull/63) |
+| R5 | Vérifier le chargement initial et le fonctionnement du menu principal. | [#64](https://github.com/INF1763-Groupe05/TaskFlow-MP1/pull/64) |
+| R6 | Vérifier la sauvegarde et le rechargement des tâches. | [#65](https://github.com/INF1763-Groupe05/TaskFlow-MP1/pull/65) |
+| R7 | Vérifier l'initialisation des attributs des tâches. | [#66](https://github.com/INF1763-Groupe05/TaskFlow-MP1/pull/66) |
+| R8 | Vérifier la sauvegarde et le chargement des tâches sans échéance. | [#67](https://github.com/INF1763-Groupe05/TaskFlow-MP1/pull/67) |
+
+La validation globale des refactorings sera confirmée après leur intégration dans la branche principale.
+
+Les modifications sont détaillées dans [Refactoring.md](Refactoring.md).
+
+---
+
+## MP2 — Volet D3 : Vérifications finales
+
+### Objectif
+
+Vérifier le bon fonctionnement de TaskFlow après l'intégration des refactorings, de Maven, de l'export Excel et de la journalisation.
+
+### Environnement de vérification
+
+- Système d'exploitation : Windows.
+- Terminaux : PowerShell et Git Bash.
+- Version cible : v1.1.0.
+- Version du JDK : à confirmer lors de la validation finale.
+- Commit final : à compléter.
+
+### Préparation de l'environnement
+
+Un clone indépendant du dépôt a été créé pour préparer les vérifications finales.
+
+`git clone https://github.com/INF1763-Groupe05/TaskFlow-MP1.git TaskFlow-verification-D3`
+
+### Tableau des vérifications finales
+
+| N° | Vérification | Résultat attendu | Résultat observé | Conclusion |
+|---|---|---|---|---|
+| 1 | Non-régression | Les huit scénarios produisent les sorties attendues | 8/8 réussis lors du volet B | Validation finale à effectuer |
+| 2 | Compatibilité des anciennes données | Chargement correct des données v1.0.0 | 3/3 tâches récupérées et empreintes SHA-256 identiques lors du volet B | Validation finale à effectuer |
+| 3 | Construction depuis un clone neuf | Génération du JAR sans erreur | BUILD SUCCESS lors du volet B | Validation finale à effectuer |
+| 4 | Exécution du JAR de la Release | Fonctionnement avec Java uniquement | À vérifier | En attente |
+| 5 | Export Excel nominal | Le fichier Excel contient les tâches attendues | À vérifier | En attente |
+| 6 | Export Excel sans tâches | Création correcte d'un fichier sans tâche | À vérifier | En attente |
+| 7 | Échec de l'export Excel | Gestion correcte de l'erreur | À vérifier | En attente |
+| 8 | Journalisation | Enregistrement des événements et des erreurs | À vérifier | En attente |
+| 9 | Message Log4j | Absence des avertissements identifiés | Test indépendant JShell réussi selon build.md | Validation finale à effectuer |
+
+### Commandes de vérification
+
+Scénarios de non-régression :
+
+`bash verification/rejouer.sh`
+
+Construction sous Windows :
+
+`.\mvnw.cmd clean package`
+
+Construction sous Linux ou macOS :
+
+`./mvnw clean package`
+
+Exécution du JAR :
+
+`java -jar target/taskflow-1.1.0.jar`
+
+### Bilan final
+
+Les vérifications intermédiaires ont confirmé la compatibilité des anciennes données, la construction Maven et la non-régression après la migration.
+
+La validation définitive de la version v1.1.0 sera réalisée après l'intégration de l'ensemble des modifications.
+
+### Traçabilité des vérifications
+
+- [A1 – Filet de sécurité, Issue #35](https://github.com/INF1763-Groupe05/TaskFlow-MP1/issues/35)
+- [A3 – Refactorings, Issue #37](https://github.com/INF1763-Groupe05/TaskFlow-MP1/issues/37)
+- [B3 – Vérification du build, Issue #40](https://github.com/INF1763-Groupe05/TaskFlow-MP1/issues/40)
+- [D3 – Vérifications finales, Issue #47](https://github.com/INF1763-Groupe05/TaskFlow-MP1/issues/47)
+- [E1 – Documentation, Issue #48](https://github.com/INF1763-Groupe05/TaskFlow-MP1/issues/48)
+- [Documentation Maven](build.md)
+- [Releases du projet](https://github.com/INF1763-Groupe05/TaskFlow-MP1/releases)

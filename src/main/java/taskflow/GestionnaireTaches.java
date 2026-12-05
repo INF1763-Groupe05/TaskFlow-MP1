@@ -1,5 +1,6 @@
 
 package taskflow;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -42,7 +43,7 @@ public class GestionnaireTaches {
     }
 
     /**
-     *  ajouterTache() creerTache() remplacerTaches ont été développées avec l'aide de l'intelligence artificielle.
+     * ajouterTache() creerTache() remplacerTaches ont été développées avec l'aide de l'intelligence artificielle.
      */
     public void ajouterTache(ModeleTache tache) {
         verifierTache(tache);
@@ -53,7 +54,7 @@ public class GestionnaireTaches {
         }
         taches.add(tache);
         if (prochainId != 0 && tache.getId() >= prochainId) {
-            prochainId = suivant(tache.getId());
+            prochainId = calculerIdentifiantSuivant(tache.getId());
         }
     }
 
@@ -77,10 +78,10 @@ public class GestionnaireTaches {
         }
         taches.clear();
         taches.addAll(nouvellesTaches);
-        prochainId = suivant(max);
+        prochainId = calculerIdentifiantSuivant(max);
     }
 
-    private static int suivant(int id) {
+    private static int calculerIdentifiantSuivant(int id) {
         return id == Integer.MAX_VALUE ? 0 : id + 1;
     }
 
@@ -99,37 +100,11 @@ public class GestionnaireTaches {
         }
     }
 
-    // Conserve l'affichage de la classe existante, avec les libellés de l'énoncé.
-    public void afficherTaches() {
-        if (taches.isEmpty()) {
-            System.out.println("Aucune tâche n'est présente.");
-            return;
-        }
-        System.out.println("===== LISTE DES TÂCHES =====");
-        for (ModeleTache tache : taches) {
-            System.out.println("ID : " + tache.getId());
-            System.out.println("Titre : " + tache.getTitre());
-            System.out.println("Priorité : " + afficherPriorite(tache.getPriorite()));
-            System.out.println("Échéance : " + (tache.getEcheance() == null ? "Aucune" : tache.getEcheance()));
-            System.out.println("Statut : " + afficherStatut(tache.getStatut()));
-            System.out.println("----------------------------");
-        }
-    }
-
-    private String afficherPriorite(ModeleTache.Priorite priorite) {
-        switch (priorite) {
-            case BASSE: return "Basse";
-            case NORMALE: return "Normale";
-            case ELEVEE: return "Élevée";
-            default: throw new IllegalStateException("Priorité inconnue.");
-        }
-    }
-
-    private String afficherStatut(ModeleTache.Statut statut) {
-        switch (statut) {
-            case A_FAIRE: return "À faire";
-            case TERMINEE: return "Terminée";
-            default: throw new IllegalStateException("Statut inconnu.");
+    private void verifierIdentifiant(int id) {
+        if (id <= 0) {
+            throw new IllegalArgumentException(
+                "L'identifiant doit être positif."
+            );
         }
     }
 
@@ -138,11 +113,7 @@ public class GestionnaireTaches {
      * Retourne false si la tâche n'existe pas.
      */
     public boolean marquerTacheTerminee(int id) {
-        if (id <= 0) {
-            throw new IllegalArgumentException(
-                "L'identifiant doit être positif."
-            );
-        }
+        verifierIdentifiant(id);
 
         for (ModeleTache tache : taches) {
             if (tache.getId() == id) {
@@ -155,7 +126,6 @@ public class GestionnaireTaches {
         return false;
     }
 
-
     /**
      * Modifie la priorité d'une tâche.
      * Retourne false si la tâche n'existe pas.
@@ -163,11 +133,7 @@ public class GestionnaireTaches {
     public boolean modifierPrioriteTache(
             int id, ModeleTache.Priorite priorite) {
 
-        if (id <= 0) {
-            throw new IllegalArgumentException(
-                "L'identifiant doit être positif."
-            );
-        }
+        verifierIdentifiant(id);
 
         if (priorite == null) {
             throw new IllegalArgumentException(
@@ -193,11 +159,7 @@ public class GestionnaireTaches {
     public boolean modifierEcheanceTache(
             int id, LocalDate echeance) {
 
-        if (id <= 0) {
-            throw new IllegalArgumentException(
-                "L'identifiant doit être positif."
-            );
-        }
+        verifierIdentifiant(id);
 
         for (ModeleTache tache : taches) {
             if (tache.getId() == id) {
@@ -209,7 +171,5 @@ public class GestionnaireTaches {
         LOG.warn("Tâche introuvable lors de la modification d'échéance, ID={}", id);
         return false;
     }
-
 }
-
 
