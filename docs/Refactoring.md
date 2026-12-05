@@ -78,6 +78,7 @@ Chaque refactoring sera réalisé indépendamment en suivant les étapes suivant
 Aucune sortie de référence ne doit être modifiée pendant un refactoring.
 
 
+
 ## 6. Refactorings réalisés : avant et après
 
 ### 6.1. R1 — Renommage d'une méthode (Rename)
@@ -163,3 +164,41 @@ La validation de l'identifiant est centralisée dans une seule méthode. Cette m
 - Branche : `refactor/R2-validation-identifiant`
 - Pull Request : lien à compléter.
 - Résultats des vérifications finales : à confirmer.
+
+## 6. Réalisation des refactorings
+
+Les huit refactorings identifiés lors du diagnostic ont été implémentés dans des branches distinctes afin de faciliter leur vérification et leur révision.
+
+| ID | Modification réalisée | Pull Request |
+|---|---|---|
+| R1 | Renommage de `suivant()` en `calculerIdentifiantSuivant()`. | [PR #52](- Pull Request : [PR #52](https://github.com/INF1763-Groupe05/TaskFlow-MP1/pull/52).
+| R2 | Extraction de la méthode `verifierIdentifiant()` pour centraliser la validation des identifiants. | - Pull Request : [PR #53](https://github.com/INF1763-Groupe05/TaskFlow-MP1/pull/53).
+| R3 | Introduction de la constante `IDENTIFIANT_INDISPONIBLE`. | [PR #62](https://github.com/INF1763-Groupe05/TaskFlow-MP1/pull/62) |
+| R4 | Création de la classe `AffichageTaches` pour séparer l'affichage de la logique métier. | [PR #63](https://github.com/INF1763-Groupe05/TaskFlow-MP1/pull/63) |
+| R5 | Simplification de `main()` par l'extraction des méthodes `chargerDonnees()` et `executerMenu()`. | [PR #64](https://github.com/INF1763-Groupe05/TaskFlow-MP1/pull/64) |
+| R6 | Simplification de `sauvegarder()` par l'extraction de quatre méthodes spécialisées. | [PR #65](https://github.com/INF1763-Groupe05/TaskFlow-MP1/pull/65) |
+| R7 | Suppression de la duplication des constructeurs de `ModeleTache` grâce à la délégation avec `this()`. | [PR #66](https://github.com/INF1763-Groupe05/TaskFlow-MP1/pull/66) |
+| R8 | Introduction de la constante `ECHEANCE_ABSENTE` dans les opérations de sauvegarde et de chargement. | [PR #67](https://github.com/INF1763-Groupe05/TaskFlow-MP1/pull/67) |
+
+Issue associée : [A3 – Réaliser les refactorings du code #37](https://github.com/INF1763-Groupe05/TaskFlow-MP1/issues/37).
+
+## 7. Validation des refactorings
+
+Les refactorings font l'objet de vérifications comprenant :
+
+- La compilation du projet avec Maven.
+- L'exécution des classes de test concernées.
+- L'exécution des scénarios de non-régression.
+- La révision du code à travers les Pull Requests.
+- La résolution des éventuels conflits avant intégration dans la branche principale.
+
+Les résultats des vérifications finales sont documentés dans [verification.md](verification.md).
+
+## 8. Conclusion
+
+Les refactorings réalisés visent à améliorer la lisibilité, la maintenabilité et l'organisation du code source de TaskFlow.
+
+Ils permettent notamment de réduire la duplication du code, de clarifier les responsabilités des classes, de simplifier les méthodes complexes et de remplacer les valeurs magiques par des constantes explicites.
+
+La conservation du comportement fonctionnel sera confirmée lors des vérifications finales de l'issue D3.
+
