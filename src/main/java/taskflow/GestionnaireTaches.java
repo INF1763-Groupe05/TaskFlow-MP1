@@ -1,5 +1,6 @@
 
 package taskflow;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -42,7 +43,7 @@ public class GestionnaireTaches {
     }
 
     /**
-     *  ajouterTache() creerTache() remplacerTaches ont été développées avec l'aide de l'intelligence artificielle.
+     * ajouterTache() creerTache() remplacerTaches ont été développées avec l'aide de l'intelligence artificielle.
      */
     public void ajouterTache(ModeleTache tache) {
         verifierTache(tache);
@@ -99,16 +100,20 @@ public class GestionnaireTaches {
         }
     }
 
-    /**
-     * Marque une tâche comme terminée.
-     * Retourne false si la tâche n'existe pas.
-     */
-    public boolean marquerTacheTerminee(int id) {
+    private void verifierIdentifiant(int id) {
         if (id <= 0) {
             throw new IllegalArgumentException(
                 "L'identifiant doit être positif."
             );
         }
+    }
+
+    /**
+     * Marque une tâche comme terminée.
+     * Retourne false si la tâche n'existe pas.
+     */
+    public boolean marquerTacheTerminee(int id) {
+        verifierIdentifiant(id);
 
         for (ModeleTache tache : taches) {
             if (tache.getId() == id) {
@@ -121,7 +126,6 @@ public class GestionnaireTaches {
         return false;
     }
 
-
     /**
      * Modifie la priorité d'une tâche.
      * Retourne false si la tâche n'existe pas.
@@ -129,11 +133,7 @@ public class GestionnaireTaches {
     public boolean modifierPrioriteTache(
             int id, ModeleTache.Priorite priorite) {
 
-        if (id <= 0) {
-            throw new IllegalArgumentException(
-                "L'identifiant doit être positif."
-            );
-        }
+        verifierIdentifiant(id);
 
         if (priorite == null) {
             throw new IllegalArgumentException(
@@ -159,11 +159,7 @@ public class GestionnaireTaches {
     public boolean modifierEcheanceTache(
             int id, LocalDate echeance) {
 
-        if (id <= 0) {
-            throw new IllegalArgumentException(
-                "L'identifiant doit être positif."
-            );
-        }
+        verifierIdentifiant(id);
 
         for (ModeleTache tache : taches) {
             if (tache.getId() == id) {
@@ -175,7 +171,5 @@ public class GestionnaireTaches {
         LOG.warn("Tâche introuvable lors de la modification d'échéance, ID={}", id);
         return false;
     }
-
 }
-
 
