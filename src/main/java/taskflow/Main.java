@@ -25,7 +25,20 @@ public class Main {
         SauvegardeTaches sauvegarde =
                 new SauvegardeTaches(cheminFichier);
 
-        // Charger les tâches avant d' le menu.
+        if (!chargerDonnees(sauvegarde, gestionnaire, cheminFichier)) {
+            return;
+        }
+
+        executerMenu(sauvegarde, gestionnaire);
+
+        scanner.close();
+    }
+
+    private static boolean chargerDonnees(
+            SauvegardeTaches sauvegarde,
+            GestionnaireTaches gestionnaire,
+            Path cheminFichier) {
+
         try {
             sauvegarde.charger(gestionnaire);
 
@@ -35,17 +48,25 @@ public class Main {
             System.out.println("Nombre de tâches chargées : "
                     + gestionnaire.getTaches().size());
 
+            return true;
+
         } catch (IOException e) {
             LOG.error("Impossible de charger les données", e);
-            
+
             System.err.println(
                     "ERREUR : impossible de charger les données."
             );
             System.err.println("Fichier : "
                     + cheminFichier.toAbsolutePath());
             System.err.println("Détail : " + e.getMessage());
-            return;
+
+            return false;
         }
+    }
+
+    private static void executerMenu(
+            SauvegardeTaches sauvegarde,
+            GestionnaireTaches gestionnaire) {
 
         boolean continuer = true;
 
@@ -60,7 +81,7 @@ public class Main {
                         ajouterTache(gestionnaire);
                         break;
                     case 2:
-                        gestionnaire.afficherTaches();
+                        AffichageTaches.afficherTaches(gestionnaire.getTaches());
                         break;
                     case 3:
                         marquerTerminee(gestionnaire);
@@ -93,8 +114,6 @@ public class Main {
 
             System.out.println();
         }
-
-        scanner.close();
     }
 
     private static void afficherMenu() {

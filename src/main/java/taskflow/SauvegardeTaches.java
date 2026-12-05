@@ -27,6 +27,7 @@ import org.slf4j.LoggerFactory;
 public class SauvegardeTaches {
 
     private static final String ENTETE = "TASKFLOW_V1";
+    private static final String ECHEANCE_ABSENTE = "-";
     private final Path chemin;
 
     public SauvegardeTaches(Path chemin) {
@@ -69,7 +70,7 @@ public class SauvegardeTaches {
                     }
                     String titreEncode = Base64.getEncoder().encodeToString(
                             tache.getTitre().getBytes(StandardCharsets.UTF_8));
-                    String date = tache.getEcheance() == null ? "-" : tache.getEcheance().toString();
+                    String date = tache.getEcheance() == null ? ECHEANCE_ABSENTE : tache.getEcheance().toString();
                     writer.write(tache.getId() + "\t" + titreEncode + "\t"
                             + tache.getPriorite().name() + "\t" + date + "\t"
                             + tache.getStatut().name());
@@ -148,7 +149,7 @@ public class SauvegardeTaches {
         ModeleTache.Priorite priorite = ModeleTache.Priorite.valueOf(champs[2]);
         LocalDate echeance;
         try {
-            echeance = "-".equals(champs[3]) ? null : LocalDate.parse(champs[3]);
+            echeance = ECHEANCE_ABSENTE.equals(champs[3]) ? null : LocalDate.parse(champs[3]);
         } catch (DateTimeParseException ex) {
             throw new IllegalArgumentException("échéance incorrecte : " + champs[3], ex);
         }
