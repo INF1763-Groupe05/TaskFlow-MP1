@@ -98,6 +98,9 @@ public class Main {
                     case 7:
                         exporterExcel(gestionnaire);
                         break;
+                    case 8:
+                        afficherResumeTaches(gestionnaire);
+                        break;
                     case 0:
                         System.out.println(
                                 "Au revoir ! Pensez à sauvegarder "
@@ -125,6 +128,7 @@ public class Main {
         System.out.println("5. Gérer l'échéance d'une tâche");
         System.out.println("6. Sauvegarder les données");
         System.out.println("7. Exporter les tâches vers Excel");
+        System.out.println("8. Générer le résumé des tâches");
         System.out.println("0. Quitter");
     }
 
@@ -231,6 +235,24 @@ public class Main {
             );
         }
     }
+    
+    private static void afficherResumeTaches(
+            GestionnaireTaches gestionnaire) {
+    
+        System.out.println("===== RÉSUMÉ DES TÂCHES =====");
+    
+        long aFaire = gestionnaire.compterTachesAFaire();
+        long terminees = gestionnaire.compterTachesTerminees();
+        long enRetard = gestionnaire.compterTachesEnRetard();
+    
+        System.out.println("Tâches à faire : " + aFaire);
+        System.out.println("Tâches terminées : " + terminees);
+        System.out.println("Tâches en retard : " + enRetard);
+    
+        System.out.println("-----------------------------");
+        System.out.println("Résumé préparé avec succès.");
+    }
+    
     private static int lireId(String message) {
         int id;
 
