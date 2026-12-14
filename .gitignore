@@ -13,3 +13,6 @@ logs/
 
 # Ancien dossier de compilation
 out/
+
+# Fichier contenant les variables secrètes
+.env
