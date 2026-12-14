@@ -130,37 +130,6 @@ public class GestionnaireTaches {
     }
 
     /**
-     * Compte le nombre de tâches à faire.
-     */
-    public long compterTachesAFaire() {
-        return taches.stream()
-                .filter(t -> t.getStatut() == ModeleTache.Statut.A_FAIRE)
-                .count();
-    }
-
-    /**
-     * Compte le nombre de tâches terminées.
-     */
-    public long compterTachesTerminees() {
-        return taches.stream()
-                .filter(t -> t.getStatut() == ModeleTache.Statut.TERMINEE)
-                .count();
-    }
-
-    /**
-     * Compte le nombre de tâches en retard.
-     */
-    public long compterTachesEnRetard() {
-        LocalDate aujourdHui = LocalDate.now();
-
-        return taches.stream()
-                .filter(t -> t.getStatut() == ModeleTache.Statut.A_FAIRE)
-                .filter(t -> t.getEcheance() != null)
-                .filter(t -> t.getEcheance().isBefore(aujourdHui))
-                .count();
-    }
-
-    /**
      * Modifie la priorité d'une tâche.
      * Retourne false si la tâche n'existe pas.
      */
@@ -205,4 +174,35 @@ public class GestionnaireTaches {
         LOG.warn("Tâche introuvable lors de la modification d'échéance, ID={}", id);
         return false;
     }
-}
+
+    /**
+     * Compte le nombre de tâches à faire.
+     */
+    public long compterTachesAFaire() {
+        return taches.stream()
+                .filter(t -> t.getStatut() == ModeleTache.Statut.A_FAIRE)
+                .count();
+    }
+
+    /**
+     * Compte le nombre de tâches terminées.
+     */
+    public long compterTachesTerminees() {
+        return taches.stream()
+                .filter(t -> t.getStatut() == ModeleTache.Statut.TERMINEE)
+                .count();
+    }
+
+    /**
+     * Compte le nombre de tâches en retard.
+     */
+    public long compterTachesEnRetard() {
+        LocalDate aujourdHui = LocalDate.now();
+
+        return taches.stream()
+                .filter(t -> t.getStatut() == ModeleTache.Statut.A_FAIRE)
+                .filter(t -> t.getEcheance() != null)
+                .filter(t -> t.getEcheance().isBefore(aujourdHui))
+                .count();
+    }
+}    
