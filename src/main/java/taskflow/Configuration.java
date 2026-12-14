@@ -23,10 +23,10 @@ public class Configuration {
         }
 
         // Charger la configuration de base.
-        charger("config/application.properties");
+        charger("application.properties");
 
         // Charger la configuration de l'environnement.
-        charger("config/application-" + environnement + ".properties");
+        charger("application-" + environnement + ".properties");
 
         // Appliquer les variables d'environnement.
         appliquerVariable("TASKFLOW_DONNEES", "taskflow.donnees");
@@ -45,10 +45,16 @@ public class Configuration {
         verifierObligatoire("rapports.cle");
     }
 
-    private void charger(String chemin) throws IOException {
-        try (InputStream fichier =
-                java.nio.file.Files.newInputStream(
-                        java.nio.file.Path.of(chemin))) {
+    private void charger(String nomFichier) throws IOException {
+        try (InputStream fichier = getClass()
+                .getClassLoader()
+                .getResourceAsStream(nomFichier)) {
+
+            if (fichier == null) {
+                throw new IOException(
+                        "Fichier de configuration introuvable : " + nomFichier);
+            }
+
             proprietes.load(fichier);
         }
     }
