@@ -15,9 +15,23 @@ public class Main {
     private static final Logger LOG =
         LoggerFactory.getLogger(Main.class);
 
-    private static final Scanner scanner = new Scanner(System.in);
-
     public static void main(String[] args) {
+
+        Configuration configuration;
+
+        try {
+            // Vérifier la configuration avant de démarrer TaskFlow.
+            configuration = new Configuration();
+
+        } catch (IOException | IllegalArgumentException
+                | IllegalStateException e) {
+
+            System.err.println(
+                    "ERREUR DE CONFIGURATION : " + e.getMessage());
+
+            LOG.error("Échec du chargement de la configuration", e);
+            return;
+        }
 
         GestionnaireTaches gestionnaire = new GestionnaireTaches();
 
