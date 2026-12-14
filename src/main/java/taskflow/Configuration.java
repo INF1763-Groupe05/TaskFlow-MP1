@@ -69,13 +69,18 @@ public class Configuration {
         }
     }
 
-    private void verifierObligatoire(String propriete) {
-        String valeur = proprietes.getProperty(propriete);
-
+    static void verifierValeurObligatoire(String propriete, String valeur) {
         if (valeur == null || valeur.isBlank()) {
             throw new IllegalStateException(
                     "Paramètre obligatoire manquant : " + propriete);
         }
+    }
+
+    private void verifierObligatoire(String propriete) {
+        verifierValeurObligatoire(
+                propriete,
+                proprietes.getProperty(propriete)
+        );
     }
 
     public String get(String propriete) {
