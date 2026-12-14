@@ -236,21 +236,33 @@ public class Main {
         }
     }
     
-    private static void afficherResumeTaches(
-            GestionnaireTaches gestionnaire) {
-    
-        System.out.println("===== RÉSUMÉ DES TÂCHES =====");
-    
-        long aFaire = gestionnaire.compterTachesAFaire();
-        long terminees = gestionnaire.compterTachesTerminees();
-        long enRetard = gestionnaire.compterTachesEnRetard();
-    
-        System.out.println("Tâches à faire : " + aFaire);
-        System.out.println("Tâches terminées : " + terminees);
-        System.out.println("Tâches en retard : " + enRetard);
-    
-        System.out.println("-----------------------------");
-        System.out.println("Résumé préparé avec succès.");
+    private static void afficherResumeTaches(GestionnaireTaches gestionnaire) {
+        try {
+            Configuration configuration = new Configuration();
+
+            System.out.println("===== RÉSUMÉ DES TÂCHES =====");
+
+            long aFaire = gestionnaire.compterTachesAFaire();
+            long terminees = gestionnaire.compterTachesTerminees();
+            long enRetard = gestionnaire.compterTachesEnRetard();
+
+            System.out.println("Tâches à faire : " + aFaire);
+            System.out.println("Tâches terminées : " + terminees);
+            System.out.println("Tâches en retard : " + enRetard);
+
+            System.out.println("-----------------------------");
+            System.out.println("Service de rapports : "
+                    + configuration.get("rapports.url"));
+            System.out.println("Clé d'accès : "
+                    + configuration.getCleMasquee());
+
+            System.out.println("-----------------------------");
+            System.out.println("Envoi simulé : réussi (aucun réseau utilisé)");
+
+        } catch (Exception e) {
+            System.out.println("Impossible de générer le résumé : "
+                    + e.getMessage());
+        }
     }
     
     private static int lireId(String message) {
