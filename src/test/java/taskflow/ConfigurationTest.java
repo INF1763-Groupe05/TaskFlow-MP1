@@ -70,4 +70,24 @@ class ConfigurationTest {
                 config.getCleMasquee()
         );
     }
+
+    @Test
+    @DisplayName("Refuser une clé absente")
+    void refuserCleAbsente() {
+        assertThrows(
+                IllegalStateException.class,
+                () -> Configuration.verifierValeurObligatoire(
+                        "rapports.cle", null)
+        );
+    }
+
+    @Test
+    @DisplayName("Refuser une clé vide")
+    void refuserCleVide() {
+        assertThrows(
+                IllegalStateException.class,
+                () -> Configuration.verifierValeurObligatoire(
+                        "rapports.cle", "")
+        );
+    }
 }
