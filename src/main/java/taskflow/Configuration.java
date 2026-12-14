@@ -10,7 +10,10 @@ public class Configuration {
     private final Properties proprietes = new Properties();
 
     public Configuration() throws IOException {
-        String environnement = System.getenv().getOrDefault("APP_ENV", "dev");
+    this(System.getenv().getOrDefault("APP_ENV", "dev"));
+}
+
+        Configuration(String environnement) throws IOException {
 
         if (!environnement.equals("dev")
                 && !environnement.equals("test")
