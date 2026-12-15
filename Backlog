@@ -225,3 +225,23 @@ Critères d'acceptation
 Priorité : P0
 
 Estimation : 5 points
+
+US-15 — Générer un résumé des tâches
+Récit utilisateur
+En tant qu'utilisateur de TaskFlow, je veux générer un résumé de mes tâches et simuler son envoi au service de rapports de l'entreprise afin de connaître rapidement l'état d'avancement de mon travail.
+
+Critères d'acceptation
+
+- L'utilisateur peut accéder à la commande « Générer le résumé des tâches » depuis le menu principal.
+- Le résumé affiche le nombre de tâches par statut (À faire et Terminée).
+- Le résumé affiche le nombre de tâches en retard.
+- Une tâche est considérée en retard lorsque son échéance est dépassée et que son statut est À faire.
+- Le résumé affiche l'adresse du service de rapports configurée.
+- La clé d'accès est masquée : seuls les quatre premiers caractères sont affichés, suivis de `****`.
+- L'envoi du résumé est simulé, sans effectuer d'appel réseau.
+- Un message confirme que la simulation de l'envoi a été effectuée.
+- La commande fonctionne même lorsqu'aucune tâche n'est enregistrée.
+
+Priorité : P1
+
+Estimation : 5 points
