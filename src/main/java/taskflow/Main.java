@@ -15,6 +15,8 @@ public class Main {
     private static final Logger LOG =
         LoggerFactory.getLogger(Main.class);
 
+    private static final Scanner scanner = new Scanner(System.in);
+
     public static void main(String[] args) {
 
         Configuration configuration;
