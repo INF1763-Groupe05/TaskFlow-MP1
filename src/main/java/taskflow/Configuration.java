@@ -83,7 +83,7 @@ public class Configuration {
     private void charger(String nomFichier) throws IOException {
         try (InputStream fichier = getClass()
                 .getClassLoader()
-                .getResourceAsStream(nomFichier)) {
+                .getResourceAsStream("config/" + nomFichier)) {
 
             if (fichier == null) {
                 throw new IOException(
