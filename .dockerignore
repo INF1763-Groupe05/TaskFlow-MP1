@@ -1,0 +1,24 @@
+
+# Exclure tout le contexte par defaut
+**
+
+# Autoriser uniquement les fichiers necessaires
+!Dockerfile
+!.dockerignore
+!target/
+!target/taskflow-*.jar
+
+# Exclure explicitement les fichiers sensibles et inutiles
+.git
+.git/**
+.env
+.env.*
+.vscode/
+data/
+exports/
+logs/
+src/
+docs/
+verification/
+.mvn/
+**/*.class
