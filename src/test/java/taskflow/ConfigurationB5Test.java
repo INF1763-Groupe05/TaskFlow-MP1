@@ -13,11 +13,15 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ConfigurationB5Test {
 
+    private static String valeurFictive() {
+        return "B5-" + "donnee-de-test";
+    }
+
     @Test
     @DisplayName("Utiliser dev comme environnement par défaut")
     void environnementParDefautEstDev() throws Exception {
         Configuration config = new Configuration(
-                Map.of(),
+                Map.of("RAPPORTS_CLE", valeurFictive()),
                 new Properties()
         );
 
@@ -31,7 +35,10 @@ class ConfigurationB5Test {
     @DisplayName("Les valeurs de l'environnement remplacent celles de base")
     void configurationEnvironnementRemplaceBase() throws Exception {
         Configuration config = new Configuration(
-                Map.of("APP_ENV", "test"),
+                Map.of(
+                        "APP_ENV", "test",
+                        "RAPPORTS_CLE", valeurFictive()
+                ),
                 new Properties()
         );
 
@@ -47,7 +54,8 @@ class ConfigurationB5Test {
 
         Map<String, String> variables = Map.of(
                 "APP_ENV", "dev",
-                "TASKFLOW_DONNEES", "chemin-environnement.txt"
+                "TASKFLOW_DONNEES", "chemin-environnement.txt",
+                "RAPPORTS_CLE", valeurFictive()
         );
 
         Properties parametresJVM = new Properties();
@@ -68,7 +76,7 @@ class ConfigurationB5Test {
     }
 
     @Test
-    @DisplayName("Refuser une configuration sans secret")
+    @DisplayName("Refuser une configuration avec un secret vide")
     void refuserConfigurationSansSecret() {
 
         Properties parametresJVM = new Properties();
@@ -76,7 +84,90 @@ class ConfigurationB5Test {
 
         assertThrows(
                 IllegalStateException.class,
-                () -> new Configuration(Map.of(), parametresJVM)
+                () -> new Configuration(
+                        Map.of("RAPPORTS_CLE", valeurFictive()),
+                        parametresJVM
+                )
+        );
+    }
+
+    @Test
+    @DisplayName("Refuser un démarrage sans secret dans chaque environnement")
+    void refuserSecretReellementAbsent() {
+
+        for (String environnement : new String[]{
+                "dev", "test", "prod"
+        }) {
+            IllegalStateException erreur = assertThrows(
+                    IllegalStateException.class,
+                    () -> new Configuration(
+                            Map.of("APP_ENV", environnement),
+                            new Properties()
+                    )
+            );
+
+            assertTrue(
+                    erreur.getMessage().contains("RAPPORTS_CLE")
+            );
+        }
+    }
+
+    @Test
+    @DisplayName("Accepter un secret fourni par une variable d'environnement")
+    void accepterSecretEnvironnement() throws Exception {
+
+        Configuration config = new Configuration(
+                Map.of("RAPPORTS_CLE", valeurFictive()),
+                new Properties()
+        );
+
+        assertEquals(
+                valeurFictive(),
+                config.get("rapports.cle")
+        );
+    }
+
+    @Test
+    @DisplayName("Accepter un secret fourni par un paramètre JVM")
+    void accepterSecretJVM() throws Exception {
+
+        Properties parametresJVM = new Properties();
+        parametresJVM.setProperty(
+                "rapports.cle",
+                valeurFictive()
+        );
+
+        Configuration config = new Configuration(
+                Map.of(),
+                parametresJVM
+        );
+
+        assertEquals(
+                valeurFictive(),
+                config.get("rapports.cle")
+        );
+    }
+
+    @Test
+    @DisplayName("Le secret JVM est prioritaire sur le secret d'environnement")
+    void prioriteSecretJVM() throws Exception {
+
+        String valeurJVM = valeurFictive() + "-jvm";
+
+        Properties parametresJVM = new Properties();
+        parametresJVM.setProperty(
+                "rapports.cle",
+                valeurJVM
+        );
+
+        Configuration config = new Configuration(
+                Map.of("RAPPORTS_CLE", valeurFictive()),
+                parametresJVM
+        );
+
+        assertEquals(
+                valeurJVM,
+                config.get("rapports.cle")
         );
     }
 }
