@@ -16,3 +16,6 @@ out/
 
 # Fichier contenant les variables secrètes
 .env
+
+# Fichiers Excel generes par TaskFlow
+exports/
