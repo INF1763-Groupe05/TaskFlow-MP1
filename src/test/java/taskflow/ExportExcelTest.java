@@ -127,4 +127,44 @@ class ExportExcelTest {
             () -> assertFalse(Files.exists(fichier))
         );
     }
+
+    @Test
+    @DisplayName("Exporter dans le dossier configure")
+    void exporterDansDossierConfigure() throws IOException {
+
+        Path dossierExports = dossierTemporaire
+                .resolve("exports")
+                .resolve("c3");
+
+        ExportExcel export = new ExportExcel(dossierExports);
+
+        ModeleTache tache = new ModeleTache(
+                1,
+                "Test C3",
+                ModeleTache.Priorite.NORMALE
+        );
+
+        boolean resultat = export.exporter(
+                List.of(tache),
+                "rapport-c3"
+        );
+
+        Path fichier = dossierExports.resolve("rapport-c3.xlsx");
+
+        assertTrue(resultat);
+        assertTrue(Files.isRegularFile(fichier));
+
+        try (Workbook classeur = new XSSFWorkbook(
+                Files.newInputStream(fichier))) {
+
+            Sheet feuille = classeur.getSheet("Taches");
+
+            assertNotNull(feuille);
+            assertEquals(2, feuille.getPhysicalNumberOfRows());
+            assertEquals(
+                    "Test C3",
+                    feuille.getRow(1).getCell(1).getStringCellValue()
+            );
+        }
+    }
 }

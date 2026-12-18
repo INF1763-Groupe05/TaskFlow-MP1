@@ -3,6 +3,8 @@ package taskflow;
 
 import java.io.IOException;
 import java.io.FileOutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 
@@ -21,6 +23,16 @@ public class ExportExcel {
 
     private static final String NOM_FICHIER_DEFAUT = "taches.xlsx";
 
+    private final Path dossierExports;
+
+    public ExportExcel() {
+        this(Paths.get("."));
+    }
+
+    public ExportExcel(Path dossierExports) {
+        this.dossierExports = dossierExports;
+    }
+
     /**
      * Exporte les tâches dans un fichier Excel.
      * Retourne true si l'export réussit, false sinon.
@@ -37,6 +49,9 @@ public class ExportExcel {
         }
 
         try {
+
+            Path cheminFichier = dossierExports.resolve(nom)
+                    .toAbsolutePath().normalize();
 
             if (taches == null) {
                 throw new IllegalArgumentException(
@@ -84,15 +99,18 @@ public class ExportExcel {
                     feuille.autoSizeColumn(i);
                 }
 
+                // Créer le dossier des exports si nécessaire.
+                Files.createDirectories(cheminFichier.getParent());
+
                 // Enregistrer le fichier.
                 try (FileOutputStream fichier =
-                        new FileOutputStream(Paths.get(nom).toFile())) {
+                        new FileOutputStream(cheminFichier.toFile())) {
 
                     classeur.write(fichier);
                 }
             }
 
-            String cheminComplet = Paths.get(nom).toAbsolutePath().toString();
+            String cheminComplet = cheminFichier.toString();
 
             LOG.info("Export Excel réussi : {}", cheminComplet);
             

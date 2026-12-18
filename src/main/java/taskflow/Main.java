@@ -46,7 +46,7 @@ public class Main {
             return;
         }
 
-        executerMenu(sauvegarde, gestionnaire);
+        executerMenu(sauvegarde, gestionnaire, configuration);
 
         scanner.close();
     }
@@ -83,7 +83,8 @@ public class Main {
 
     private static void executerMenu(
             SauvegardeTaches sauvegarde,
-            GestionnaireTaches gestionnaire) {
+            GestionnaireTaches gestionnaire,
+            Configuration configuration) {
 
         boolean continuer = true;
 
@@ -113,7 +114,7 @@ public class Main {
                         sauvegarderDonnees(sauvegarde, gestionnaire);
                         break;
                     case 7:
-                        exporterExcel(gestionnaire);
+                        exporterExcel(gestionnaire, configuration);
                         break;
                     case 8:
                         afficherResumeTaches(gestionnaire);
@@ -227,15 +228,16 @@ public class Main {
     }
 
     private static void exporterExcel(
-            GestionnaireTaches gestionnaire) {
-    
+            GestionnaireTaches gestionnaire,
+            Configuration configuration) {
         System.out.print(
                 "Nom du fichier Excel (par défaut : taches.xlsx) : "
         );
     
         String nomFichier = scanner.nextLine().trim();
     
-        ExportExcel exportExcel = new ExportExcel();
+        ExportExcel exportExcel = new ExportExcel(
+                Paths.get(configuration.get("taskflow.exports")));
     
         boolean reussi = exportExcel.exporter(
                 gestionnaire.getTaches(),
