@@ -37,7 +37,8 @@ public class Main {
 
         GestionnaireTaches gestionnaire = new GestionnaireTaches();
 
-        Path cheminFichier = Paths.get("data", "taches.txt");
+        Path cheminFichier = Paths.get(
+                configuration.get("taskflow.donnees"));
         SauvegardeTaches sauvegarde =
                 new SauvegardeTaches(cheminFichier);
 
