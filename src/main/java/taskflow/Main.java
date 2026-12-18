@@ -32,6 +32,7 @@ public class Main {
                     "ERREUR DE CONFIGURATION : " + e.getMessage());
 
             LOG.error("Échec du chargement de la configuration", e);
+             System.exit(1);
             return;
         }
 

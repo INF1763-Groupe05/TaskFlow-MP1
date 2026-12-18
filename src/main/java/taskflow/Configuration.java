@@ -117,15 +117,22 @@ public class Configuration {
         }
     }
 
-    static void verifierValeurObligatoire(
-            String propriete,
-            String valeur
-    ) {
-        if (valeur == null || valeur.isBlank()) {
+static void verifierValeurObligatoire(
+        String propriete,
+        String valeur
+) {
+    if (valeur == null || valeur.isBlank()) {
+        if ("rapports.cle".equals(propriete)) {
             throw new IllegalStateException(
-                    "Paramètre obligatoire manquant : " + propriete);
+                    "Secret obligatoire manquant : definir "
+                    + "la variable RAPPORTS_CLE "
+                    + "ou le parametre JVM rapports.cle.");
         }
+
+        throw new IllegalStateException(
+                "Paramètre obligatoire manquant : " + propriete);
     }
+}
 
     private void verifierObligatoire(String propriete) {
         verifierValeurObligatoire(
