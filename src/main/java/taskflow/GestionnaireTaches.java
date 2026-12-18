@@ -7,6 +7,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -79,8 +80,7 @@ public class GestionnaireTaches {
             }
             max = Math.max(max, tache.getId());
         }
-        taches.clear();
-        taches.addAll(nouvellesTaches);
+        taches = new ArrayList<>(nouvellesTaches);
         prochainId = calculerIdentifiantSuivant(max);
     }
 
