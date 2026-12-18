@@ -246,4 +246,72 @@ class GestionnaireTachesTest {
             assertTrue(gestionnaire.getTaches().isEmpty());
         }
     }
+
+
+
+
+    @ParameterizedTest
+@CsvSource({
+    "-1, false, 1",
+    "0, false, 0",
+    "1, false, 0",
+    "-1, true, 0"
+})
+@DisplayName("Vérifier la détection des tâches en retard")
+void verifierTachesEnRetard(
+        int decalage, boolean terminee, long attendu) {
+
+    // Arrange
+    LocalDate echeance = LocalDate.now().plusDays(decalage);
+
+    ModeleTache tache = gestionnaire.creerTache(
+        "Préparer le rapport",
+        ModeleTache.Priorite.NORMALE,
+        echeance
+    );
+
+    if (terminee) {
+        gestionnaire.marquerTacheTerminee(tache.getId());
+    }
+
+    // Act
+    long resultat = gestionnaire.compterTachesEnRetard();
+
+    // Assert
+    assertEquals(attendu, resultat);
+}
+
+@Test
+@DisplayName("Une tâche sans échéance ne doit pas être en retard")
+void verifierTacheSansEcheance() {
+
+    // Arrange
+    gestionnaire.creerTache("Projet sans échéance");
+
+    // Act
+    long resultat = gestionnaire.compterTachesEnRetard();
+
+    // Assert
+    assertEquals(0L, resultat);
+}
+
+@Test
+@DisplayName("Conserver les tâches lors du remplacement par la liste actuelle")
+void remplacerParListeActuelle() {
+
+    // Arrange
+    ModeleTache t1 = gestionnaire.creerTache("Projet");
+    ModeleTache t2 = gestionnaire.creerTache("Rapport");
+
+    // Act
+    gestionnaire.remplacerTaches(
+        gestionnaire.getTaches()
+    );
+
+    // Assert
+    assertEquals(
+        List.of(t1, t2),
+        gestionnaire.getTaches()
+    );
+}
 }
