@@ -25,3 +25,31 @@ jobs:
 
       - name: Compilation, tests et couverture
         run: ./mvnw -B verify
+
+      - name: Publier le JAR comme artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: taskflow-jar
+          path: target/taskflow-*.jar
+          if-no-files-found: error
+
+  publier:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Télécharger le JAR testé
+        uses: actions/download-artifact@v4
+        with:
+          name: taskflow-jar
+          path: target
+
+      - name: Construire l'image Docker
+        run: |
+          docker build \
+            --build-arg JAR_FILE=$(find target -name 'taskflow-*.jar' -print -quit) \
+            -t taskflow:local .
