@@ -37,6 +37,10 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
+    
+    permissions:
+      contents: read
+      packages: write
 
     steps:
       - name: Checkout du code
@@ -48,8 +52,34 @@ jobs:
           name: taskflow-jar
           path: target
 
+      - name: Authentification GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Définir le nom de l'image
+        id: image
+        run: |
+          echo "name=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/taskflow" >> "$GITHUB_OUTPUT"
+
+      - name: Définir les étiquettes de l'image
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ steps.image.outputs.name }}
+          tags: |
+            type=raw,value=run-${{ github.run_number }}-${{ github.run_attempt }}
+            type=sha,format=long
+
       - name: Construire l'image Docker
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}    
         run: |
           docker build \
             --build-arg JAR_FILE=$(find target -name 'taskflow-*.jar' -print -quit) \
             -t taskflow:local .
+          while IFS= read -r tag; do
+            docker tag taskflow:local "$tag"
+          done <<< "$IMAGE_TAGS"
