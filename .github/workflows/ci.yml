@@ -29,8 +29,8 @@ jobs:
       - name: Compilation, tests et couverture
         run: ./mvnw -B verify
 
-      - name: Démonstration F7 - Échec volontaire
-        run: exit 1
+      - name: Démonstration F7 - Correction
+        run: echo "Validation CI réussie"
 
       - name: Récupérer la version Maven
         id: version
