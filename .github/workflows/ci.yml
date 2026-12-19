@@ -9,6 +9,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
     steps:
       - name: Checkout du code
         uses: actions/checkout@v4
@@ -26,6 +29,12 @@ jobs:
       - name: Compilation, tests et couverture
         run: ./mvnw -B verify
 
+      - name: Récupérer la version Maven
+        id: version
+        run: |
+          ./mvnw -q help:evaluate -Dexpression=project.version -Doutput=target/project-version.txt
+          echo "version=$(cat target/project-version.txt)" >> "$GITHUB_OUTPUT"
+
       - name: Publier le JAR comme artefact
         uses: actions/upload-artifact@v4
         with:
@@ -37,7 +46,7 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
-    
+
     permissions:
       contents: read
       packages: write
@@ -72,14 +81,23 @@ jobs:
           tags: |
             type=raw,value=run-${{ github.run_number }}-${{ github.run_attempt }}
             type=sha,format=long
+            type=raw,value=${{ needs.build.outputs.version }}
 
       - name: Construire l'image Docker
         env:
-          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}    
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
         run: |
           docker build \
             --build-arg JAR_FILE=$(find target -name 'taskflow-*.jar' -print -quit) \
             -t taskflow:local .
           while IFS= read -r tag; do
             docker tag taskflow:local "$tag"
+          done <<< "$IMAGE_TAGS"
+
+      - name: Publier les images sur GHCR
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          while IFS= read -r tag; do
+            docker push "$tag"
           done <<< "$IMAGE_TAGS"
