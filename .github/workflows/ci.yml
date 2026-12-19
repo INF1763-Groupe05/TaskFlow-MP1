@@ -29,6 +29,9 @@ jobs:
       - name: Compilation, tests et couverture
         run: ./mvnw -B verify
 
+      - name: Démonstration F7 - Échec volontaire
+        run: exit 1
+
       - name: Récupérer la version Maven
         id: version
         run: |
