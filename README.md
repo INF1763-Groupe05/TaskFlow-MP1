@@ -81,9 +81,20 @@ Le fichier JAR généré se trouve dans :
 
 Depuis la racine du projet :
 
+**Sous macOS ou Linux :**
+
 ```bash
-java -cp target/classes taskflow.Main
+RAPPORTS_CLE=TEST1234 java -jar target/taskflow-1.2.0.jar
 ```
+
+**Sous Windows PowerShell :**
+
+```powershell
+$env:RAPPORTS_CLE="TEST1234"
+java -jar target/taskflow-1.2.0.jar
+```
+
+La variable `RAPPORTS_CLE` est obligatoire pour démarrer l'application. Remplacer `TEST1234` par une valeur de configuration appropriée. Ne jamais publier une véritable clé d'accès dans le dépôt Git.
 
 ### Vérifier les scénarios de non-régression
 
@@ -160,7 +171,7 @@ Un fichier de sauvegarde généré avec la version `v1.0.0` est conservé dans :
 
 `verification/donnees/taches-v1.0.0.txt`
 
-La compatibilité de ce fichier avec la version `1.1.0-SNAPSHOT` a été vérifiée par un rechargement suivi d'une nouvelle sauvegarde dans un répertoire temporaire isolé.
+La compatibilité de ce fichier avec la version `1.2.0-SNAPSHOT` a été vérifiée par un rechargement suivi d'une nouvelle sauvegarde dans un répertoire temporaire isolé.
 
 Les trois tâches ont été récupérées sans perte de données. Les empreintes SHA-256 des fichiers avant et après la sauvegarde sont identiques.
 
