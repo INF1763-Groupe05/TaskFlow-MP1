@@ -1,4 +1,5 @@
 # TaskFlow — Gestionnaire de tâches
+**Version : 1.2.0**
 
 ## Présentation du projet
 
@@ -74,7 +75,7 @@ Sous Linux, macOS ou Git Bash :
 
 Le fichier JAR généré se trouve dans :
 
-`target/taskflow-1.1.0-SNAPSHOT.jar`
+`target/taskflow-1.2.0.jar`
 
 ### Exécuter l'application
 
@@ -196,10 +197,19 @@ Les résultats des vérifications sont documentés dans [docs/verification.md](d
 
 ## Documentation du projet
 
+La documentation complète de TaskFlow est disponible dans le document Word :
+
+- [Documentation générale TaskFlow](docs/Documentation_TaskFlow.docx)
+
+Documentation technique complémentaire :
+
 - [Refactorings réalisés](docs/Refactoring.md)
 - [Compilation et construction du projet](docs/build.md)
 - [Vérifications et tests](docs/verification.md)
 - [Organisation de l'équipe](docs/organisation.md)
+- [Exécution avec Docker Compose](docs/docker-compose.md)
+- [Montage Docker des exports Excel](docs/docker-exports.md)
+- [Lancement Docker et persistance des données](docs/docker-persistance.md)
 
 ## Suivi du projet
 
